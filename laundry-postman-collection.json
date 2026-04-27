@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "Mini Laundry Order Management",
+    "_postman_id": "b5ee1f8d-3e27-44c2-8f5f-6ed4bd3968cc",
+    "description": "API collection for the mini laundry system.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get API Meta",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/meta",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "meta"]
+        }
+      }
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Asha\",\n  \"phoneNumber\": \"9876543210\",\n  \"estimatedDeliveryDate\": \"2026-04-30\",\n  \"garments\": [\n    { \"garmentType\": \"Shirt\", \"quantity\": 2 },\n    { \"garmentType\": \"Saree\", \"quantity\": 1 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders"]
+        }
+      }
+    },
+    {
+      "name": "List Orders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders?status=RECEIVED&search=asha",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders"],
+          "query": [
+            { "key": "status", "value": "RECEIVED" },
+            { "key": "search", "value": "asha" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Order Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"PROCESSING\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/{{orderMongoId}}/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "{{orderMongoId}}", "status"]
+        }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/orders/dashboard",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "orders", "dashboard"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "orderMongoId", "value": "" }
+  ]
+}
